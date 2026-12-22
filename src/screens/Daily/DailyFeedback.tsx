@@ -1,3 +1,4 @@
+import StemText from '../../components/StemText';
 import { DAILY_XP_PER_QUESTION } from '../../lib/daily';
 
 type Props = {
@@ -29,7 +30,7 @@ export default function DailyFeedback({
       >
         {isCorrect ? '정답!' : '오답'}
       </h2>
-      <p className="daily-feedback__message">{message}</p>
+      <p className="daily-feedback__message"><StemText text={message} /></p>
       {xp !== null && <p className="daily-feedback__xp">+{xp} XP</p>}
       <button type="button" className="btn-primary" onClick={onContinue}>
         {continueLabel}

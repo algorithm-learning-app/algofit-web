@@ -7,6 +7,7 @@ import {
   renderCodeWithSelections,
   type DailyQuestion,
 } from '../lib/daily';
+import StemText from './StemText';
 
 type Props = {
   question: DailyQuestion;
@@ -44,7 +45,7 @@ export default function QuestionView({ question, onSubmit }: Props) {
       <span className="daily__type-badge">
         {isPickQuestion(question) ? 'Pick' : 'Blank'}
       </span>
-      <p className="daily__stem">{question.stem}</p>
+      <p className="daily__stem"><StemText text={question.stem} /></p>
 
       {isPickQuestion(question) ? (
         <div className="daily__choices">

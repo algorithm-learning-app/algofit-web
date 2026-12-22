@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import StemText from '../../components/StemText';
 import {
   checkBlankAnswer,
   getPcBonusQuestion,
@@ -28,7 +29,7 @@ export default function PcBonusQuestion({ onSubmit }: Props) {
   return (
     <>
       <span className="daily__type-badge">Blank · PC 보너스</span>
-      <p className="daily__stem">{question.stem}</p>
+      <p className="daily__stem"><StemText text={question.stem} /></p>
       <pre className="daily__code">
         <code>{codePreview}</code>
       </pre>
