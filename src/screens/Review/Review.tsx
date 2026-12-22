@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import QuestionView from '../../components/QuestionView';
+import StemText from '../../components/StemText';
 import DailyFeedback from '../Daily/DailyFeedback';
 import { resolveQuestionsByIds, type DailyQuestion } from '../../lib/daily';
 import {
@@ -131,7 +132,7 @@ export default function Review() {
                     <span className="review__item-badge">
                       {q.type === 'pick' ? 'Pick' : 'Blank'}
                     </span>
-                    <span className="review__item-stem">{q.stem}</span>
+                    <span className="review__item-stem"><StemText text={q.stem} /></span>
                     <span className="review__item-arrow" aria-hidden>
                       →
                     </span>

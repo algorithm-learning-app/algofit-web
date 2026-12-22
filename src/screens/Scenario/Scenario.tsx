@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import StemText from '../../components/StemText';
 import DailyFeedback from '../Daily/DailyFeedback';
 import { loadProgress, recordScenarioAnswer } from '../../lib/progress';
 import {
@@ -151,7 +152,7 @@ export default function Scenario() {
             <span className="scenario__chip">
               실전 · {scenarioCategoryLabel(question.scenarioCategory)}
             </span>
-            <p className="scenario__stem">{question.stem}</p>
+            <p className="scenario__stem"><StemText text={question.stem} /></p>
             <p className="scenario__prompt">어떤 패턴으로 풀까요?</p>
             <div className="scenario__choices">
               {question.patternChoices.map((choice, i) => (

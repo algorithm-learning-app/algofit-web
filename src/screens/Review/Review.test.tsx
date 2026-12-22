@@ -34,6 +34,14 @@ function renderReview() {
   );
 }
 
+/** 지문은 굵게·코드가 태그로 나뉘므로 화면에 보이는 전체 글자로 찾는다. */
+function getListItem(pick: PickQuestion): HTMLElement {
+  const visible = pick.stem.replace(/\*\*|`/g, '');
+  return screen.getByText(
+    (_, el) => el?.className === 'review__item-stem' && el.textContent === visible,
+  );
+}
+
 describe('Review 화면', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -50,7 +58,7 @@ describe('Review 화면', () => {
     seedWrong([pick.id, '__stale_unknown__']);
     renderReview();
     expect(screen.getByText('복습할 오답 1개')).toBeInTheDocument();
-    expect(screen.getByText(pick.stem)).toBeInTheDocument();
+    expect(getListItem(pick)).toBeInTheDocument();
   });
 
   it('재풀이로 정답을 맞히면 풀에서 빠지고 목록이 비워진다', () => {
@@ -59,7 +67,7 @@ describe('Review 화면', () => {
     renderReview();
 
     // 목록에서 항목을 눌러 재풀이 시작.
-    fireEvent.click(screen.getByText(pick.stem));
+    fireEvent.click(getListItem(pick));
 
     // 정답 선택지를 골라 확인.
     const correctLabel = pick.choices.find((c) => c.id === pick.correctChoiceId)!.label;
@@ -85,7 +93,7 @@ describe('Review 화면', () => {
     seedWrong([pick.id]);
     renderReview();
 
-    fireEvent.click(screen.getByText(pick.stem));
+    fireEvent.click(getListItem(pick));
     const wrongLabel = pick.choices.find((c) => c.id !== pick.correctChoiceId)!.label;
     fireEvent.click(screen.getByText(wrongLabel));
     fireEvent.click(screen.getByRole('button', { name: '확인' }));
